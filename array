@@ -1,0 +1,33 @@
+function findSmallestNum(ary){
+  var temp = ary[0];
+  for(var i = 0; i < ary.length;i++){
+    if(ary[i] < temp){
+      temp = ary[i];
+    }
+  }
+  return temp;
+}
+
+function findLargestNum(ary){
+  var temp = ary[0];
+  for(var i = 0; i < ary.length;i++){
+    if(ary[i] > temp){
+      temp = ary[i];
+    }
+  }
+  return temp;
+}
+
+function removeDupElements(ary){
+  var ary2 = [];
+  for(var i = 0; i < ary.length; i++){
+    if(!ary2.includes(ary[i])){
+      ary2.push(ary[i]);
+    }
+  }
+  return ary2;
+}
+
+console.log(findSmallestNum([10, 50, 5, 40])); // Find the largest number
+console.log(findLargestNum([10, 50, 5, 40])); // Find the largest number
+console.log(removeDupElements([1,2,2,3])); // Remove duplicate elements
