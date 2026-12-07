@@ -80,3 +80,119 @@ function reverseEachWord(word){
   }
     return reverseStr;
 }
+
+function duplicateChars(word) {
+
+    var reverseStr = '';
+    var dupChars = '';
+
+    for (var i = 0; i < word.length; i++) {
+
+        if (!reverseStr.includes(word[i])) {
+            reverseStr += word[i];
+        } else {
+            dupChars += word[i] +",";
+        }
+    }
+
+    var obj = {
+        'remove': reverseStr,
+        'Dup': dupChars
+    };
+
+    return obj;
+}
+
+function nonRepeatedChars(word, val) {
+
+    var nonRepeatChars = '';
+
+    for (var i = 0; i < word.length; i++) {
+
+        var count = 0;
+
+        for (var j = 0; j < word.length; j++) {
+
+            if (word[i] === word[j]) {
+                count++;
+            }
+        }
+
+        if (count === 1) {
+
+            if (val === 1) {
+                return word[i]; // First non-repeated character
+            } 
+            else if (val === 2) {
+                nonRepeatChars += word[i]; // All non-repeated characters
+            }
+        }
+    }
+
+    return nonRepeatChars === '' ? null: nonRepeatChars;
+}
+
+function checkAnagram(str1, str2){
+  if(str1.length != str2.length) return false;
+  for(var i = 0; i<str1.length;i++){
+        var count1 = 0;
+        var count2 = 0;
+
+      for(var j = 0; j<str1.length;j++){
+        if (str1[i] === str1[j]) {
+                count1++;
+        }
+        if (str1[i] === str2[j]) {
+          count2++;
+        }
+      }
+      if (count1 !== count2) {
+            return false;
+        }
+    }
+  return true;
+}
+function expandString(word) {
+
+    var result = '';
+    var char = '';
+
+    for (var i = 0; i < word.length; i++) {
+        if (word[i].toLowerCase() >= 'a' && word[i].toLowerCase() <= 'z') {
+
+            char = word[i];
+
+        } else {
+
+            var count = Number(word[i]);
+
+            for (var j = 0; j < count; j++) {
+                result += char;
+            }
+        }
+    }
+
+    return result;
+}
+
+console.log(expandString("A4b2C3")); // aaaabbccc
+console.log(expandString("a3b2"));   // aaabb
+console.log(expandString("x5"));     // xxxxx
+
+
+// First non-repeated character
+console.log(nonRepeatedChars("swiss", 1)); // w
+
+// All non-repeated characters
+console.log(nonRepeatedChars("swiss", 2)); // wi
+
+// No non-repeated characters
+console.log(nonRepeatedChars("aabb", 1)); // null
+console.log(nonRepeatedChars("aabb", 2)); // null
+
+console.log(duplicateChars("programming")); // Find duplicate characters
+console.log(checkAnagram("listen", "silent")); // true
+console.log(checkAnagram("hello", "world"));   // false
+console.log(checkAnagram("aabb", "bbaa"));     // true
+console.log(checkAnagram("aabb", "abbb"));     // false
+
