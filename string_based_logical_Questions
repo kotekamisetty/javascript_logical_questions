@@ -1,0 +1,82 @@
+function reverseWord(word,val){
+  var reverseStr = '';
+  for(var i =word.length-1; i>=0;i--){
+    reverseStr +=word[i];
+  }
+  if(val == 1){
+    return word===reverseStr?true:false;
+  }else{
+    return reverseStr;
+  }
+}
+console.log(reverseWord("hello world",0)); // Reverse a string
+console.log(reverseWord("madam",1)); // Check palindrome
+console.log(reverseEachWord("hello world")); // Reverse each word in a sentence
+console.log(vowlesCount("javascript")); // Count vowels in a string
+charsInStr("hello"); // Count characters in a string
+function charsInStr(word) {
+
+    var visited = '';
+
+    for (var i = 0; i < word.length; i++) {
+
+        var count = 0;
+        var alreadyVisited = false;
+
+        // Check whether character is already counted
+        for (var k = 0; k < visited.length; k++) {
+            if (word[i] === visited[k]) {
+                alreadyVisited = true;
+                break;
+            }
+        }
+
+        if (!alreadyVisited) {
+
+            // Count character occurrences
+            for (var j = 0; j < word.length; j++) {
+
+                if (word[i] === word[j]) {
+                    count++;
+                }
+            }
+
+            console.log(word[i] + ':' + count);
+
+            visited += word[i];
+        }
+    }
+}
+
+function charactersCount(word){
+  var count = 0;
+  for(var i =0; i<=word.length-1;i++){
+    var char = word[i].toLowerCase();
+    if(char=='a'||char=='e'||char=='i'||char=='o'||char=='u') 
+    count += 1;
+  }
+  return count;
+}
+
+function vowlesCount(word){
+  var count = 0;
+  for(var i =0; i<=word.length-1;i++){
+    var char = word[i].toLowerCase();
+    if(char=='a'||char=='e'||char=='i'||char=='o'||char=='u') 
+    count += 1;
+  }
+  return count;
+}
+
+function reverseEachWord(word){
+  var reverseStr = '';
+  var count=0;
+  var ary = word.split(' ');
+  for(var i =0; i<=ary.length-1;i++){
+    for(var j =ary[i].length-1; j>=0;j--){
+      reverseStr +=ary[i][j];
+    }
+      reverseStr +=' ';
+  }
+    return reverseStr;
+}
